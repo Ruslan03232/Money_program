@@ -59,7 +59,7 @@ body{
   font-feature-settings:"tnum" 0;
 }
 input,textarea{-webkit-user-select:text;user-select:text}
-main{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left))}
+main{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left))}
 h2{font-size:15px;margin:0 0 12px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 h2::before{content:"";width:4px;height:14px;border-radius:3px;background:linear-gradient(180deg,var(--acc2),var(--acc));flex:none}
 .card{
@@ -109,7 +109,7 @@ h2::before{content:"";width:4px;height:14px;border-radius:3px;background:linear-
 .btn.danger{background:transparent;color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 40%,transparent)}
 .btn.ripple-on .ripple{position:absolute;border-radius:50%;background:var(--ripple);transform:scale(0);animation:rip .55s ease-out backwards;pointer-events:none}
 @keyframes rip{to{transform:scale(1);opacity:0}}
-.btn:focus-visible,.cell:focus-visible,input:focus-visible,summary:focus-visible,.hist:focus-visible,.navbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:focus-visible,.cell:focus-visible,input:focus-visible,summary:focus-visible,.hist:focus-visible,.navbtn:focus-visible,.tabbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 /* ---------- calendar ---------- */
@@ -208,7 +208,7 @@ summary{display:flex;align-items:center;justify-content:space-between;cursor:poi
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .25s cubic-bezier(.2,.9,.3,1.3);margin-right:4px}
 details[open] summary::after{transform:rotate(-135deg)}
-.set{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:14px;font-size:14px;animation:rowIn .3s ease backwards}
+.set{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:4px;font-size:14px;animation:rowIn .3s ease backwards}
 .set input[type=number]{width:104px;text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---------- sheet / dialog / toast ---------- */
@@ -256,7 +256,7 @@ details[open] summary::after{transform:rotate(-135deg)}
 .dialog .acts{display:flex;gap:8px;margin-top:16px}
 .dialog .acts .btn{flex:1}
 .toast{
-  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:80;
   max-width:calc(100% - 28px);display:flex;align-items:center;gap:14px;
   background:var(--toast-bg);color:var(--toast-ink);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:500;
   box-shadow:0 14px 34px -10px rgba(0,0,0,.45);
@@ -266,6 +266,27 @@ details[open] summary::after{transform:rotate(-135deg)}
 .toast.on{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
 .toast button{font:inherit;font-weight:700;color:var(--toast-act);background:transparent;border:0;padding:4px 0;cursor:pointer;white-space:nowrap}
 .foot{text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
+
+/* ---------- tabs ---------- */
+.tab{display:none}
+.tab.on{display:block;animation:tabIn .32s cubic-bezier(.22,.9,.3,1)}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:0 max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right));pointer-events:none}
+.tabbar-in{pointer-events:auto;display:flex;gap:4px;width:100%;max-width:430px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 16px 36px -12px rgba(6,28,22,.4),0 2px 8px rgba(0,0,0,.08)}
+.tabbtn{flex:1;min-width:0;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:var(--mute);border-radius:18px;padding:8px 4px 7px;cursor:pointer;font-size:12px;font-weight:600;min-height:54px;line-height:1.15;transition:color .22s,transform .14s cubic-bezier(.2,.8,.3,1.3),background .25s}
+.tabbtn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s cubic-bezier(.2,.9,.3,1.45)}
+.tabbtn.on{color:var(--acc-ink);background:var(--acc-soft)}
+.tabbtn.on svg{transform:translateY(-1px) scale(1.1)}
+.tabbtn:active{transform:scale(.94)}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.st{border-radius:16px;background:var(--bg);border:1px solid var(--line);padding:11px 12px;min-width:0;animation:rowIn .42s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--d,0)*35ms)}
+.st small{display:block;font-size:11px;color:var(--mute);line-height:1.25;margin-bottom:3px}
+.st b{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.hl{background:var(--acc-soft);border-color:transparent}
+.st.hl b{color:var(--acc-ink)}
+.st.gold{background:var(--gold-soft);border-color:transparent}
+.st.gold b{color:var(--gold-ink)}
+.st.wide{grid-column:span 2}
 
 /* iPhone 17 Pro Max и другие крупные экраны */
 @media (min-width:430px){
@@ -289,6 +310,7 @@ details[open] summary::after{transform:rotate(-135deg)}
 </head>
 <body>
 <main>
+ <div class="tab on" id="tab-cal">
   <section class="card top" id="topCard" style="--i:0" aria-live="polite">
     <div class="orb o1"></div><div class="orb o2"></div><div class="sheen"></div>
     <div class="hero-top">
@@ -322,6 +344,13 @@ details[open] summary::after{transform:rotate(-135deg)}
   </section>
 
   <section class="card" style="--i:2">
+    <h2>Статистика за месяц</h2>
+    <div class="sgrid" id="mStats"></div>
+  </section>
+ </div>
+
+ <div class="tab" id="tab-pay">
+  <section class="card" style="--i:0">
     <h2>Выплаты зарплаты</h2>
     <div class="pform">
       <div class="row">
@@ -338,31 +367,38 @@ details[open] summary::after{transform:rotate(-135deg)}
     </div>
   </section>
 
-  <section class="card" style="--i:3">
+  <section class="card" style="--i:1">
+    <h2>Статистика</h2>
+    <div class="sgrid" id="allStats"></div>
+  </section>
+
+  <section class="card" style="--i:2">
     <h2>История по месяцам</h2>
     <div id="hist"></div>
   </section>
+ </div>
 
-  <section class="card" style="--i:4">
+ <div class="tab" id="tab-set">
+  <section class="card" style="--i:0">
     <h2>Тема</h2>
     <div class="seg" id="themeSeg" role="group" aria-label="Тема оформления">
       <button type="button" data-t="auto">Авто</button>
       <button type="button" data-t="light">Светлая</button>
       <button type="button" data-t="dark">Тёмная</button>
     </div>
-    <div class="divider"></div>
-    <details>
-      <summary>Ставка, обед и настройки</summary>
-      <div class="set">
-        <label for="sRate">Ставка за час, ₴</label><input type="number" id="sRate" inputmode="decimal" min="0" step="any">
-        <label for="sDay">Часов в рабочем дне</label><input type="number" id="sDay" inputmode="decimal" min="1" max="24" step="0.5">
-        <label for="sLunch">Обед, минут</label><input type="number" id="sLunch" inputmode="numeric" min="0" max="600" step="5">
-      </div>
-      <div class="stat">Ставка применяется ко всем дням. Минуты обеда вычитаются из отработанного времени каждого дня. Поставьте 0, если обед не нужно учитывать.</div>
-    </details>
   </section>
 
-  <section class="card" style="--i:5">
+  <section class="card" style="--i:1">
+    <h2>Ставка и обед</h2>
+    <div class="set">
+      <label for="sRate">Ставка за час, ₴</label><input type="number" id="sRate" inputmode="decimal" min="0" step="any">
+      <label for="sDay">Часов в рабочем дне</label><input type="number" id="sDay" inputmode="decimal" min="1" max="24" step="0.5">
+      <label for="sLunch">Обед, минут</label><input type="number" id="sLunch" inputmode="numeric" min="0" max="600" step="5">
+    </div>
+    <div class="stat">Ставка применяется ко всем дням. Минуты обеда вычитаются из отработанного времени каждого дня. Поставьте 0, если обед не нужно учитывать.</div>
+  </section>
+
+  <section class="card" style="--i:2">
     <h2>Резервная копия (Excel)</h2>
     <div class="row">
       <button class="btn sec" id="exp" type="button" style="flex:1">Скачать .xlsx</button>
@@ -373,7 +409,25 @@ details[open] summary::after{transform:rotate(-135deg)}
   </section>
 
   <div class="foot">Работа и зарплата · данные только на этом устройстве</div>
+ </div>
 </main>
+
+<nav class="tabbar" aria-label="Разделы">
+  <div class="tabbar-in">
+    <button class="tabbtn on" type="button" data-tab="cal" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>
+      <span>Календарь</span>
+    </button>
+    <button class="tabbtn" type="button" data-tab="pay">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5h.01M18 14.5h.01"/></svg>
+      <span>Зарплата</span>
+    </button>
+    <button class="tabbtn" type="button" data-tab="set">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </button>
+  </div>
+</nav>
 
 <div class="backdrop" id="backdrop"></div>
 
@@ -473,13 +527,19 @@ details[open] summary::after{transform:rotate(-135deg)}
   function parseNum(v){var n=parseFloat(String(v).replace(/\s/g,"").replace(",","."));return isNaN(n)?null:n}
 
   function monthStats(y,m){
-    var pre=y+"-"+pad(m+1),days=0,hrs=0,earn=0;
+    var pre=y+"-"+pad(m+1),days=0,hrs=0,earn=0,full=0,part=0,weekend=0,best=null;
+    var fullDay=S.settings.hoursPerDay||8,rate=S.settings.rate;
     Object.keys(S.days).forEach(function(k){
       if(k.indexOf(pre)!==0)return;
       var r=S.days[k],h=hoursOf(r);if(h<=0)return;
-      days++;hrs+=h;earn+=h*rateOf(r);
+      var e=h*rate;
+      days++;hrs+=h;earn+=e;
+      if(h>=fullDay)full++;else part++;
+      var wd=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)).getDay();
+      if(wd===0||wd===6)weekend++;
+      if(!best||e>best.e)best={k:k,e:e};
     });
-    return {days:days,hours:Math.round(hrs*10)/10,earned:Math.round(earn*100)/100};
+    return {days:days,hours:Math.round(hrs*10)/10,earned:Math.round(earn*100)/100,full:full,part:part,weekend:weekend,best:best};
   }
   function allStats(){
     var days=0,hrs=0,earn=0;
@@ -582,11 +642,73 @@ details[open] summary::after{transform:rotate(-135deg)}
     box.innerHTML=h;
   }
 
-  function renderAll(){renderTop();renderCal();renderPays();renderHist();$("sRate").value=S.settings.rate;$("sDay").value=S.settings.hoursPerDay;$("sLunch").value=S.settings.lunchMinutes}
+  function tilesHTML(list){
+    var h="";
+    list.forEach(function(t,i){
+      h+='<div class="st'+(t[2]?" "+t[2]:"")+'" style="--d:'+i+'"><small>'+t[0]+"</small><b>"+t[1]+"</b></div>";
+    });
+    return h;
+  }
+  function paidInMonth(mk){
+    var s=0;S.payments.forEach(function(p){if(String(p.date).indexOf(mk)===0)s+=p.amount});
+    return s;
+  }
+  function renderMonthStats(){
+    var mk=view.y+"-"+pad(view.m+1),st=monthStats(view.y,view.m);
+    var paid=paidInMonth(mk),rem=st.earned-paid;
+    var prev=view.m===0?monthStats(view.y-1,11):monthStats(view.y,view.m-1);
+    var avgD=st.days?st.earned/st.days:0,avgH=st.days?st.hours/st.days:0;
+    var delta="—";
+    if(st.earned>0&&prev.earned>0){
+      var d=Math.round((st.earned-prev.earned)/prev.earned*100);
+      delta=(d>0?"+":d<0?"−":"")+Math.abs(d)+"%";
+    }
+    var lunchH=st.days*(S.settings.lunchMinutes||0)/60;
+    $("mStats").innerHTML=tilesHTML([
+      ["Заработано",money(st.earned),"hl"],
+      ["Получено",money(paid),"gold"],
+      ["Остаток",money(rem)],
+      ["Дней отработано",st.days],
+      ["Часов",fmtH(st.hours)+" ч"],
+      ["Среднее в день",money(avgD)],
+      ["Средняя смена",fmtH(avgH)+" ч"],
+      ["Полных / неполных",st.full+" / "+st.part],
+      ["В выходные",st.weekend+" "+plural(st.weekend,"день","дня","дней")],
+      ["К прошлому месяцу",delta],
+      ["Лучший день",st.best?human(st.best.k)+" · "+fmtMoney(st.best.e)+" ₴":"—","wide"],
+      ["Обед за месяц",fmtH(lunchH)+" ч"]
+    ]);
+  }
+  function renderAllStats(){
+    var all=allStats(),paid=0,by={},max=0,bestMk=null;
+    S.payments.forEach(function(p){paid+=p.amount});
+    Object.keys(S.days).forEach(function(k){
+      var h=hoursOf(S.days[k]);if(h<=0)return;
+      var mk=k.slice(0,7);if(!by[mk])by[mk]={days:0,hours:0,earned:0};
+      by[mk].days++;by[mk].hours+=h;by[mk].earned+=h*S.settings.rate;
+    });
+    var mkeys=Object.keys(by);
+    mkeys.forEach(function(mk){if(by[mk].earned>max){max=by[mk].earned;bestMk=mk}});
+    var mcount=mkeys.length;
+    $("allStats").innerHTML=tilesHTML([
+      ["Всего заработано",money(all.earned),"hl"],
+      ["Получено",money(paid),"gold"],
+      ["Остаток",money(all.earned-paid)],
+      ["Всего дней",all.days],
+      ["Всего часов",fmtH(all.hours)+" ч"],
+      ["Среднее в день",money(all.days?all.earned/all.days:0)],
+      ["Средняя смена",fmtH(all.days?all.hours/all.days:0)+" ч"],
+      ["Месяцев в истории",mcount],
+      ["Среднее в месяц",money(mcount?all.earned/mcount:0)],
+      ["Лучший месяц",bestMk?MONTHS[+bestMk.slice(5)-1]+" "+bestMk.slice(0,4)+" · "+fmtMoney(max)+" ₴":"—","wide"]
+    ]);
+  }
+
+  function renderAll(){renderTop();renderCal();renderMonthStats();renderPays();renderAllStats();renderHist();$("sRate").value=S.settings.rate;$("sDay").value=S.settings.hoursPerDay;$("sLunch").value=S.settings.lunchMinutes}
 
   function goMonth(dir){
     view.m+=dir;if(view.m<0){view.m=11;view.y--}if(view.m>11){view.m=0;view.y++}
-    renderTop();renderCal(dir>0?"next":"prev");
+    renderTop();renderCal(dir>0?"next":"prev");renderMonthStats();
   }
 
   /* ---------- scroll lock ---------- */
@@ -695,6 +817,25 @@ details[open] summary::after{transform:rotate(-135deg)}
     if(!quiet)toast("Выплата удалена","Вернуть",function(){S.payments.push(p);save();renderPays();toast("Выплата восстановлена")});
   }
 
+  /* ---------- tabs ---------- */
+  var tabButtons=document.querySelectorAll(".tabbtn");
+  function showTab(name,noScroll){
+    var ok=false;
+    for(var i=0;i<tabButtons.length;i++){
+      var b=tabButtons[i],on=b.getAttribute("data-tab")===name;
+      if(on)ok=true;
+      b.classList.toggle("on",on);
+      if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+      $("tab-"+b.getAttribute("data-tab")).classList.toggle("on",on);
+    }
+    if(ok&&!noScroll)window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    if(ok)tap();
+  }
+  document.querySelector(".tabbar").addEventListener("click",function(e){
+    var b=e.target.closest(".tabbtn");if(!b)return;
+    showTab(b.getAttribute("data-tab"));
+  });
+
   /* ---------- events ---------- */
   $("prev").addEventListener("click",function(){tap();goMonth(-1)});
   $("next").addEventListener("click",function(){tap();goMonth(1)});
@@ -702,7 +843,9 @@ details[open] summary::after{transform:rotate(-135deg)}
   $("hist").addEventListener("click",function(e){
     var b=e.target.closest(".hist");if(!b)return;
     var mk=b.dataset.go;view.y=+mk.slice(0,4);view.m=+mk.slice(5)-1;
-    renderTop();renderCal();window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    renderTop();renderCal();renderMonthStats();
+    showTab("cal",true);
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
   });
   $("backdrop").addEventListener("click",function(){
     if($("dialog").classList.contains("on")){closeDlg(false);return}

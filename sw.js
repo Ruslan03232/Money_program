@@ -1,4 +1,4 @@
-var CACHE = "rabota-v5";
+var CACHE = "rabota-v6";
 var FILES = [
   "./",
   "./index.html",
