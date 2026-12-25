@@ -358,7 +358,7 @@ details[open] summary::after{transform:rotate(-135deg)}
         <label for="sDay">Часов в рабочем дне</label><input type="number" id="sDay" inputmode="decimal" min="1" max="24" step="0.5">
         <label for="sLunch">Обед, минут</label><input type="number" id="sLunch" inputmode="numeric" min="0" max="600" step="5">
       </div>
-      <div class="stat">Минуты обеда вычитаются из отработанного времени каждого дня. Поставьте 0, если обед не нужно учитывать. Новая ставка применяется к новым дням. Старые дни сохраняют свою сумму.</div>
+      <div class="stat">Ставка применяется ко всем дням. Минуты обеда вычитаются из отработанного времени каждого дня. Поставьте 0, если обед не нужно учитывать.</div>
     </details>
   </section>
 
@@ -443,6 +443,7 @@ details[open] summary::after{transform:rotate(-135deg)}
             if(typeof d.settings.hoursPerDay==="number"&&d.settings.hoursPerDay>=1&&d.settings.hoursPerDay<=24)S.settings.hoursPerDay=d.settings.hoursPerDay;
             if(typeof d.settings.lunchMinutes==="number"&&d.settings.lunchMinutes>=0)S.settings.lunchMinutes=Math.min(600,d.settings.lunchMinutes);
           }
+          Object.keys(S.days).forEach(function(k){var r=S.days[k];if(r&&typeof r==="object")delete r.rate});
         }
       }
     }catch(e){}
@@ -459,7 +460,7 @@ details[open] summary::after{transform:rotate(-135deg)}
   function currentHM(){var d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())}
   function spanMin(rec){if(!rec)return 0;var a=toMin(rec.in),b=toMin(rec.out);if(a==null||b==null)return 0;var d=b-a;if(d<=0)d+=1440;return d}
   function hoursOf(rec){var d=spanMin(rec)-(S.settings.lunchMinutes||0);if(d<=0)return 0;return Math.round(d/6)/10}
-  function rateOf(rec){return typeof rec.rate==="number"?rec.rate:S.settings.rate}
+  function rateOf(rec){return S.settings.rate}
   function earnedOf(rec){return Math.round(hoursOf(rec)*rateOf(rec)*100)/100}
   function fmtMoney(n){var r=Math.round(n*100)/100;return r.toLocaleString("ru-RU",{maximumFractionDigits:2})}
   function fmtH(h){var r=Math.round(h*10)/10;return r.toLocaleString("ru-RU",{maximumFractionDigits:1})}
@@ -649,8 +650,7 @@ details[open] summary::after{transform:rotate(-135deg)}
     var tIn=$("tIn").value,tOut=$("tOut").value,k=openKey;
     if(!tIn&&!tOut){removeDay(k);return}
     if(!tIn||!tOut){sheetError("Нужны и время прихода, и время ухода");return}
-    var prev=S.days[k];
-    S.days[k]={in:tIn,out:tOut,rate:prev?rateOf(prev):S.settings.rate};
+    S.days[k]={in:tIn,out:tOut};
     save();closeDay();renderAll();
     var rec=S.days[k];
     toast("Сохранено · "+fmtH(hoursOf(rec))+" ч · "+money(earnedOf(rec)));
@@ -914,8 +914,7 @@ details[open] summary::after{transform:rotate(-135deg)}
             var k=normDate(r[0]);if(!k)continue;
             var tin=normTime(r[1]),tout=normTime(r[2]);
             if(!tin||!tout)continue;
-            var rt=num(r[4]);
-            days[k]={in:tin,out:tout,rate:rt!=null&&rt>=0?rt:S.settings.rate};nDays++;
+            days[k]={in:tin,out:tout};nDays++;
           }
         }
         var pRows=sheetRows("Выплаты");
